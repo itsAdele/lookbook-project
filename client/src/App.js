@@ -17,7 +17,7 @@ function App() {
 
   const fetchHistory = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/history');
+      const response = await axios.get('https://lookbook-project.onrender.com/api/history');
       setHistory(response.data);
     } catch (error) { console.error(error); }
   };
@@ -34,7 +34,7 @@ function App() {
   const handleEvaluate = async () => {
     setLoading(true);
     try {
-      const response = await axios.post('http://localhost:5000/api/evaluate', {
+      const response = await axios.post('https://lookbook-project.onrender.com/api/evaluate', {
         brand: brand || "Generico", status, category, image: file
       });
       setResult(response.data);
@@ -45,7 +45,7 @@ function App() {
 
   const handleDelete = async (id) => {
     if (window.confirm("Eliminare questa valutazione?")) {
-      await axios.delete(`http://localhost:5000/api/history/${id}`);
+      await axios.delete(`https://lookbook-project.onrender.com/api/history/${id}`);
       setHistory(history.filter(item => item._id !== id));
     }
   };
