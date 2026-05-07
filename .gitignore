@@ -1,0 +1,17 @@
+# Ignora le librerie in tutte le cartelle
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Ignora i file segreti e le configurazioni locali
+.env
+server/.env
+client/.env
+.env.local
+
+# Ignora i file di sistema e i log
+.DS_Store
+npm-debug.log*
+
+# Ignora la cartella di produzione (verrà creata alla fine)
+build/
